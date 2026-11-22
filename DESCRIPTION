@@ -1,0 +1,27 @@
+
+Package: MixCoLA
+Title: Covariate-Dependent Microbial Associations Using Zero-Inflated Copulas
+Version: 0.0.0.9000
+Authors@R: 
+    person("First", "Last",
+           email = "your.email@example.com",
+           role = c("aut", "cre"))
+Description: Estimates covariate-dependent pairwise microbial
+    associations using zero-inflated beta marginal regression
+    and a Frank copula model. Provides two-stage estimation,
+    sandwich variance estimation, and inference for changes
+    in microbial dependence.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    gamlss,
+    gamlss.dist,
+    copula,
+    numDeriv
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+VignetteBuilder: knitr

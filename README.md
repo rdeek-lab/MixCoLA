@@ -1,12 +1,5 @@
 # MixCoLA
 
+## Installation
 
-## Packages
-
-
-## Versions
-
-ab
-c
-
-hi
+## Documentation and Examples
