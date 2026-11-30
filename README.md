@@ -14,11 +14,11 @@ devtools::install("/path/to/MixCoLA")
 
 ```r
 library(MixCoLA)
-set.seed(123)
-z <- rnorm(300)
+set.seed(1)
+z <- rnorm(500)
 p_i <- list(rho = c(-2, 0.4), delta = c(-0.5, 0.2), kappa = c(1.5, 0))
 p_j <- list(rho = c(-2, -0.2), delta = c(-0.4, -0.2), kappa = c(1.5, 0))
-dat <- simpair(n = 300, Z = z, par_i = p_i, par_j = p_j, tau = c(0.5, 0.8))
+dat <- simpair(n = 500, Z = z, par_i = p_i, par_j = p_j, tau = c(1, 0.5))
 fit <- fit_mixcola(dat, x = "xi", y = "xj", z = "z",
                    formula_p = ~ z, formula_mu = ~ z, formula_phi = ~ 1)
 summary(fit)
