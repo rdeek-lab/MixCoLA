@@ -1,4 +1,3 @@
-
 Package: MixCoLA
 Title: Covariate-Dependent Microbial Associations Using Zero-Inflated Copulas
 Version: 0.0.0.9000
@@ -25,3 +24,4 @@ Suggests:
     rmarkdown
 Config/testthat/edition: 3
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
