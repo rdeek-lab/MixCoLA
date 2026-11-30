@@ -1,13 +1,16 @@
 # MixCoLA
 
-A zero-inflated beta / covariate-dependent Frank copula R package for pairwise microbial associations. 
+A zero-inflated beta and covariate-dependent Frank copula R package for pairwise microbial associations. 
 
 ## Installation 
 
 ```r
-install.packages(c("gamlss", "gamlss.dist", "copula", "numDeriv", "devtools", "roxygen2"))
-devtools::document("/path/to/MixCoLA")
-devtools::install("/path/to/MixCoLA")
+# Install remotes if needed
+install.packages("remotes")
+# Install MixCoLA from GitHub
+remotes::install_github("rdeek-lab/MixCoLA")
+# Load the package
+library(MixCoLA)
 ```
 
 ## Example

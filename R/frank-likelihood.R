@@ -81,20 +81,40 @@
       ll[iz] <- log(pi[iz] * pj[iz])
       score[iz] <- (1 - pi[iz]) * (1 - pj[iz]) / 2
     }
+    
     if (length(inonzero) > 0L) {
       th <- theta[inonzero]
       pp <- pi[inonzero]
       qq <- pj[inonzero]
+      
       e0 <- expm1(-th)
       ei <- expm1(-th * pp)
       ej <- expm1(-th * qq)
-      den <- e0 + ei * ej
-      L <- log1p(ei * ej / e0)
       
+      a <- ei * ej / e0
+      L <- log1p(a)
+      
+      # Original log-likelihood
       ll[inonzero] <- log(-L / th)
       
-      score[inonzero] <- -1 / th + ((-exp(-th) -  pp * exp(-th * pp) * ej - qq * exp(-th * qq) * ei) / den + exp(-th) / e0) / L
+      # Algebraically equivalent score
+      xp <- th * pp
+      xq <- th * qq
+      
+      gp <- -(expm1(xp) - xp) / (th * expm1(xp))
+      gq <- -(expm1(xq) - xq) / (th * expm1(xq))
+      g1 <- -(expm1(th) - th) / (th * expm1(th))
+      
+      dlogr <- gp + gq - g1
+      
+      r <- -a / th
+      da <- -r * (1 + th * dlogr)
+      
+      score[inonzero] <- dlogr +
+        da * (a - (1 + a) * L) /
+        (a * (1 + a) * L)
     }
+    
   }
   
   list(loglik = ll, score = score)
